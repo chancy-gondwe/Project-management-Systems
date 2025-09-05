@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %} Chago-Hub {% endblock %}</title>
+    
+  <!-- Tempus Dominus CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.0/build/css/tempusdominus-bootstrap-4.min.css" />
+
+  {% include "components/css.html" %}
+  {% block page_css %}
+  
+  {% endblock %}
+  <style>
+    /* Adjust sidebar and content alignment */
+    .main-sidebar {
+      width: 130px !important; /* smaller sidebar (default is 250px) */
+    }
+
+    .content-wrapper {
+      margin-left: 130px !important; /* match sidebar width */
+    }
+
+    .main-header,
+    .main-footer {
+      margin-left: 130px !important; /* keep header/footer aligned */
+    }
+  </style>
+  {{ form.media }}
+</head>
+<body class="hold-transition dark-mode sidebar-mini layout-fixed layout-navbar-fixed layout-footer-fixed">
+<div class="wrapper">
+
+  <!-- Preloader -->
+  <div class="preloader flex-column justify-content-center align-items-center">
+    <img class="animation__wobble" src="{% static 'dist/img/AdminLTELogo.png' %}" alt="AdminLTELogo" height="60" width="60">
+  </div>
+
+  <!-- Navbar -->
+  {% include "components/navbar.html" %}
+
+  <!-- Main Sidebar Container -->
+  {% include "components/sidebar.html" %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper {% if is_kanban %}kanban {% endif %}">
+    <!-- content Header (page header) -->
+    {% include "components/header_content.html" %}
+
+    <!-- Main Content -->
+    <section class="content">
+      {% block content %}
+
+      {% endblock %}
+    </section>
+  </div>
+  <!-- /.content-wrapper -->
+
+  <!-- Control Sidebar -->
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+
+  {% include "components/footer.html" %}
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery, Moment.js, and Tempus Dominus JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment@2.29.1/min/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tempusdominus-bootstrap-4@5.39.0/build/js/tempusdominus-bootstrap-4.min.js"></script>
+
+{% include "components/javascript.html" %}
+
+{% block script %}
+
+{% endblock  %}
+</body>
+</html>

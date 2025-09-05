@@ -1,0 +1,34 @@
+<div class="pagination justify-content-center">
+      <nav>
+      <ul class="pagination">
+      
+      <!-- First and Previous buttons -->
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1" aria-label="First">&laquo; First</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">&lsaquo; Previous</a>
+        </li>
+      {% endif %}
+      
+      <!-- Current page indicator -->
+      <li class="page-item disabled">
+        <span class="page-link">
+          Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+      </li>
+      
+      <!-- Next and Last buttons -->
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">Next &rsaquo;</a>
+        </li>
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}" aria-label="Last">Last &raquo;</a>
+        </li>
+      {% endif %}
+      
+      </ul>
+     </nav>
+    </div>

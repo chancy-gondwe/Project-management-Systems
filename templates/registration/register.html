@@ -1,0 +1,24 @@
+{% extends "registration/auth_base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+Register | SwiftHub
+{% endblock %}
+
+{% block content %}
+<div class="card-body">
+    <p class="login-box-msg">Create a new account</p>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="social-auth-links text-center mt-2 mb-3">
+            <button type="submit" class="btn btn-block btn-primary">Register</button>
+        </div>
+    </form>
+
+    <p class="mb-0">
+        <a href="{% url 'login' %}" class="text-center">Already have an account? Login</a>
+    </p>
+</div>
+{% endblock %}
